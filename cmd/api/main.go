@@ -1,7 +1,28 @@
 package main
 
-import "fmt"
+import (
+	"log"
+	"net/http"
+)
 
 func main() {
-	fmt.Println("olx-api server is running...")
+	mux := http.NewServeMux()
+
+	mux.HandleFunc("GET /healtz", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		w.Write([]byte(`{"status": "ok"}`))
+	})
+
+	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		w.Write([]byte(`{"status": "ok", "message": "Welcome to the API"}`))
+	})
+
+	err := http.ListenAndServe(":8080", mux)
+
+	if err != nil {
+		log.Fatalf("Server failed to start: %v", err)
+	}
 }
