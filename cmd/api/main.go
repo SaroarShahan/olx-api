@@ -6,11 +6,16 @@ import (
 	"time"
 
 	"github.com/SaroarShahan/olx-api/internal/config"
+	"github.com/SaroarShahan/olx-api/internal/database"
 	"github.com/SaroarShahan/olx-api/internal/handlers"
 )
 
 func main() {
 	cfg := config.MustLoad()
+	_, err := database.Connect(cfg.DatabaseURL)
+	if err != nil {
+		log.Fatalf("Failed to connect to database: %v", err)
+	}
 
 	log.Println("The olx server starting...")
 
@@ -29,6 +34,7 @@ func main() {
 	}
 
 	log.Printf("Server is listening on %s", srv.Addr)
+	log.Printf("Database is running....")
 
 	if err := srv.ListenAndServe(); err != nil {
 		log.Fatalf("Server failed to start: %v", err)
