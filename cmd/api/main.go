@@ -17,8 +17,8 @@ func main() {
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("GET /healthz", handlers.Healthz)
-	mux.HandleFunc("GET /{$}", handlers.NotFound)
-	mux.HandleFunc("/", handlers.Root)
+	mux.HandleFunc("GET /{$}", handlers.Root)
+	mux.HandleFunc("/", handlers.NotFound)
 
 	srv := http.Server{
 		Addr:         ":" + cfg.Port,
