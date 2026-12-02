@@ -27,6 +27,12 @@ func main() {
 		w.Write([]byte(`{"status": "ok", "message": "Welcome to the API"}`))
 	})
 
+	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusNotFound)
+		w.Write([]byte(`{"status": "error", "message": "Route not found"}`))
+	})
+
 	srv := http.Server{
 		Addr:         ":" + cfg.Port,
 		Handler:      mux,
