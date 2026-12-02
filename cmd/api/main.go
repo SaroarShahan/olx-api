@@ -3,6 +3,7 @@ package main
 import (
 	"log"
 	"net/http"
+	"time"
 )
 
 func main() {
@@ -20,9 +21,15 @@ func main() {
 		w.Write([]byte(`{"status": "ok", "message": "Welcome to the API"}`))
 	})
 
-	err := http.ListenAndServe(":8080", mux)
+	srv := http.Server{
+		Addr:         ":8080",
+		Handler:      mux,
+		ReadTimeout:  time.Second * 10,
+		WriteTimeout: time.Second * 30,
+		IdleTimeout:  time.Second * 60,
+	}
 
-	if err != nil {
+	if err := srv.ListenAndServe(); err != nil {
 		log.Fatalf("Server failed to start: %v", err)
 	}
 }
