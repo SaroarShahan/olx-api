@@ -3,10 +3,19 @@ package main
 import (
 	"log"
 	"net/http"
+	"os"
 	"time"
+
+	"github.com/joho/godotenv"
 )
 
 func main() {
+	if err := godotenv.Load(); err != nil {
+		log.Fatal("Error loading .env file")
+	}
+
+	log.Println("The olx server starting...")
+
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("GET /healtz", func(w http.ResponseWriter, r *http.Request) {
@@ -22,12 +31,14 @@ func main() {
 	})
 
 	srv := http.Server{
-		Addr:         ":8080",
+		Addr:         ":" + os.Getenv("PORT"),
 		Handler:      mux,
 		ReadTimeout:  time.Second * 10,
 		WriteTimeout: time.Second * 30,
 		IdleTimeout:  time.Second * 60,
 	}
+
+	log.Printf("Server is listening on %s", srv.Addr)
 
 	if err := srv.ListenAndServe(); err != nil {
 		log.Fatalf("Server failed to start: %v", err)
